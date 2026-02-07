@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kepsan-wedding
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kepsan-wedding
+  template:
+    metadata:
+      labels:
+        app: kepsan-wedding
+    spec:
+      containers:
+        - name: nginx
+          image: sanj231123/wedding:latest
+          ports:
+            - containerPort: 80
